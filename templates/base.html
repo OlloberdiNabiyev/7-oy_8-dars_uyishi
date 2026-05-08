@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    {% include 'components/style.html' %}
+</head>
+
+<body>
+  <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 py-5">
+    <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-between items-center gap-4">
+        <a href="/" class="text-2xl font-black text-gray-900 tracking-tighter">
+            ELON<span class="text-indigo-600">BAZAR</span>
+        </a>
+        {% block cat %}
+
+        {% endblock cat %}
+    </div>
+</nav>
+    {% include 'components/_message.html' %}
+    
+    {% block elon %}
+
+    {% endblock elon %}
+</body>
+
+</html>

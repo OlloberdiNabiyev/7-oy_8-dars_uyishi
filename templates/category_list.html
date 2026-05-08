@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block elon %}
+
+<section class="max-w-4xl mx-auto px-6 py-12">
+    <div class="flex items-center justify-between mb-10">
+        <div>
+            <h1 class="text-3xl font-black text-gray-900 tracking-tight">Kategoriyalar boshqaruvi</h1>
+            <p class="text-gray-500 text-sm">Barcha mavjud bo'limlarni tahrirlash yoki o'chirish</p>
+        </div>
+        <a href="{% url 'add_category' %}" class="px-6 py-3 bg-indigo-600 text-white rounded-2xl font-bold shadow-lg shadow-indigo-100 hover:bg-indigo-700 transition transform hover:-translate-y-1">
+            + Yangi kategoriya
+        </a>
+    </div>
+
+    <div class="bg-white rounded-[2.5rem] shadow-xl shadow-gray-100/50 border border-gray-50 overflow-hidden">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-50/50">
+                    <th class="px-8 py-6 text-xs font-black uppercase tracking-widest text-gray-400">ID</th>
+                    <th class="px-8 py-6 text-xs font-black uppercase tracking-widest text-gray-400">Kategoriya nomi</th>
+                    <th class="px-8 py-6 text-xs font-black uppercase tracking-widest text-gray-400 text-right">Amallar</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-50">
+                {% for cat in categories %}
+                <tr class="hover:bg-gray-50/30 transition">
+                    <td class="px-8 py-6">
+                        <span class="text-gray-400 font-bold">{{ cat.id }}</span>
+                    </td>
+                    <td class="px-8 py-6">
+                        <span class="text-gray-900 font-bold text-lg">{{ cat.name }}</span>
+                    </td>
+                    <td class="px-8 py-6 text-right">
+                        <div class="flex justify-end gap-3">
+                            <a href="{% url 'category_update' cat.id %}" class="w-10 h-10 flex items-center justify-center bg-indigo-50 text-indigo-600 rounded-xl hover:bg-indigo-600 hover:text-white transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            </a>
+                            <a href="{% url 'category_delete' cat.id %}" class="w-10 h-10 flex items-center justify-center bg-red-50 text-red-500 rounded-xl hover:bg-red-500 hover:text-white transition-all">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-8">
+        <a href="/" class="text-gray-400 font-bold hover:text-indigo-600 transition flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+            Bosh sahifaga qaytish
+        </a>
+    </div>
+</section>
+
+{% endblock elon %}

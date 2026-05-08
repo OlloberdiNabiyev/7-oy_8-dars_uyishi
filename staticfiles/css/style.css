@@ -1,0 +1,68 @@
+body{ font-family: 'Plus Jakarta Sans', sans-serif;
+
+}
+
+.form-control{
+    background-color: #ffffff;
+    border: 1px solid black;
+}
+.premium-radius{ 
+    border-radius: 2.2rem; 
+}
+
+.premium-shadow{ 
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.05);
+}
+
+.hover-effect { 
+transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+.hover-effect:hover{
+    transform: translateY(-8px); 
+    box-shadow: 0 30px 60px -12px rgba(79, 70, 229, 0.12); 
+}
+
+
+.btn-save {
+    background: linear-gradient(135deg, #0d6efd, #4dabf7);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px rgba(13, 110, 253, 0.25);
+}
+
+.btn-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.35);
+}
+
+.btn-save:active {
+    transform: scale(0.97);
+    box-shadow: 0 5px 10px rgba(13, 110, 253, 0.2);
+}
+
+
+.save-icon-btn {
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    margin-right: 10px;
+}
+
+.save-icon-btn.saved {
+    background-color: #4f46e5;
+}
+
+.save-icon-btn.saved svg {
+    fill: white;
+    stroke: white;
+}
+
+.save-icon-btn:hover {
+    transform: scale(1.05);
+}
